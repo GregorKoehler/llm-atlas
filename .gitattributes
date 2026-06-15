@@ -1,0 +1,3 @@
+# Markdown conflicts keep both sides — ideal for append-only logs and multi-writer sync.
+# A rewritten page can duplicate on conflict; resolve those by hand.
+*.md merge=union
