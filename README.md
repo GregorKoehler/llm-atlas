@@ -23,6 +23,15 @@ gh repo create my-atlas --private --template GregorKoehler/llm-atlas
 
 You can still pull in template improvements later by copying an updated `CLAUDE.md` / `Wiki/Legend.md`.
 
+## Pairs with Atlas Kit
+
+An Atlas is just files — any agent can drive it. For a full self-hosted runtime around it —
+Claude Code dev/knowledge agents in tmux, a drag&drop Kanban over `Tasks/` where every change
+commits through a serial queue, and a dashboard of project cards — see the companion starter kit
+**[Atlas Kit](https://github.com/GregorKoehler/atlas-kit)**. The task schema here (`type: task`,
+`status: inbox|next|doing|waiting|done`, `due`, `priority`, `for_project`, `area`) is exactly what
+its Kanban reads and writes; point the kit's `VAULT_PATH` at your Atlas and the board is live.
+
 ## What's in here
 
 - **`CLAUDE.md`** — *the Guide*: the canonical operating manual (schema, workflows, write

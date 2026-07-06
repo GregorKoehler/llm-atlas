@@ -195,6 +195,15 @@ adding `[[wikilinks]]` and typed edges per §3/§5 → maintain topic hubs when 
 several pages → update `index.md` → flag contradictions with existing claims → append to `log.md`.
 One source typically touches 5–15 pages.
 
+**Query-first edges (every write).** Before finishing a page, ask what the operator would later
+*filter or traverse for* about it — overdue, owed, by-area, by-project, depends-on — and add the
+typed edges/dates (§3–§5) that answer those, first consulting the **Legend** (`Wiki/Legend.md`) for the current node/edge/property types: reuse
+the key that fits, or — when none does and the edge is worth querying — coin a snake_case key and
+register it in the Legend in the same edit. A bare `[[link]]` where a typed edge fits is a missed
+query; typed edges are
+how the overlay earns its keep. Don't force them onto pure prose, but reach for one whenever a page
+joins the relational/temporal picture.
+
 **Query / search**: read `index.md` → run the relevant regime (§7) → answer with citations to
 pages/sources → offer to file valuable answers back as new pages so explorations compound.
 
