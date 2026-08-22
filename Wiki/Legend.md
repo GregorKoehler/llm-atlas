@@ -2,7 +2,7 @@
 type: index
 tags: [meta, registry, legend]
 created: 2026-06-15
-updated: 2026-07-06
+updated: 2026-08-22
 ---
 
 # Legend — the type & edge registry
@@ -34,6 +34,7 @@ this file (unregistered = drift/duplicate candidate; unused = count 0).
 | `topic` | a Map of Content hub linking related pages |
 | `source` | a summary of a `raw/` source, linking back to it |
 | `research` | a multi-source deep-research synthesis (no single original URL; preserves a References list) |
+| `correspondence` | one conversation with a person over a channel — an email thread, or a rolling per-person chat (Teams/WhatsApp) page; lives in `Wiki/Correspondence/`, body is an append-only dated `## Thread` distillate |
 | `task` | a to-do / obligation (lives in `Tasks/`) |
 | `index` | a navigational catalog (`index.md`, this Legend) |
 | `log` | an append-only timeline (`log.md`) |
@@ -65,6 +66,7 @@ this file (unregistered = drift/duplicate candidate; unused = count 0).
 | `parent_of` | `[[Org]]` | org → a division/subsidiary it owns |
 | `subsidiary_of` | `[[Org]]` | org → its parent company (inverse of `parent_of`) |
 | `acquired_by` | `[[Org]]` | org → the company that acquired it |
+| `participants` | `[[Person]]` list | correspondence → the other part(ies) in the conversation (you are implicit) — THE join for "pull conversations with X" |
 
 ## Properties
 
@@ -80,6 +82,9 @@ this file (unregistered = drift/duplicate candidate; unused = count 0).
 | `sources` | int | count of sources informing a synthesis page |
 | `priority` | enum (`urgent`/`high`/`medium`/`low`) | task / card priority (surfaces on a Kanban; `urgent` = time-critical top tier above `high`) |
 | `resolution` | enum (`obsolete` …) | why a `done` task closed *without* being carried out — distinguishes a cancelled task from a completed one. Pairs with `status: done`. |
+| `channel` | enum (`email`/`teams`/`telegram`/`whatsapp`/`phone`/`in-person` …) | correspondence → the medium the conversation runs over |
+| `thread_id` | string (list ok) | correspondence → channel-native pointer to the verbatim source, scheme-prefixed (`gmail:<threadId>`, `teams:<link>`) — the distilled→verbatim jump |
+| `last_message` | date | correspondence → date of the newest message (live state, overwritten; enables "recent conversations" without parsing bodies). Sibling of `last_contact` (person-level) — bump both. |
 
 ## Log
 - 2026-06-15 — seeded with the fixed core from the LLM Atlas template.
@@ -89,3 +94,6 @@ this file (unregistered = drift/duplicate candidate; unused = count 0).
   authorship/citation edges `authored_by`, `created_by`, `cites`, `used_by`; org-ownership edges
   `parent_of`, `subsidiary_of`, `acquired_by`; properties `priority`, `resolution`. Plus the
   snake_case-vs-kebab casing rationale. All optional — coin nothing until a query needs it.
+- 2026-08-22 — caught the Legend up to Guide §6 *Correspondence is first-class*: `correspondence`
+  node type, `participants` edge, `channel` / `thread_id` / `last_message` properties. `started` was
+  already covered by the milestone row.

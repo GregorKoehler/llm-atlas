@@ -1,4 +1,4 @@
-# LLM Atlas
+# Atlas
 
 A template for an **Atlas**: a personal knowledge base that an LLM agent builds and maintains as
 plain, interlinked markdown — and that you can *query* like a graph.
@@ -18,19 +18,24 @@ stay public and keep an upstream link). Forking is for contributing back to *thi
 for your private knowledge base.
 
 ```bash
-gh repo create my-atlas --private --template GregorKoehler/llm-atlas
+gh repo create my-atlas --private --template atlas-survey/atlas
 ```
 
-You can still pull in template improvements later by copying an updated `CLAUDE.md` / `Wiki/Legend.md`.
+You can still pull in template improvements later by copying an updated `CLAUDE.md` /
+`Wiki/Legend.md`.
 
-## Pairs with Atlas Kit
+## Pairs with Basemap
 
 An Atlas is just files — any agent can drive it. For a full self-hosted runtime around it —
 Claude Code dev/knowledge agents in tmux, a drag&drop Kanban over `Tasks/` where every change
-commits through a serial queue, and a dashboard of project cards — see the companion starter kit
-**[Atlas Kit](https://github.com/GregorKoehler/atlas-kit)**. The task schema here (`type: task`,
-`status: inbox|next|doing|waiting|done`, `due`, `priority`, `for_project`, `area`) is exactly what
-its Kanban reads and writes; point the kit's `VAULT_PATH` at your Atlas and the board is live.
+commits through a serial queue, a dashboard of project cards, and a plugin store you install from
+— see the companion runtime **[Basemap](https://github.com/atlas-survey/basemap)**. The task schema
+here (`type: task`, `status: inbox|next|doing|waiting|done`, `due`, `priority`, `for_project`,
+`area`) is exactly what its Kanban reads and writes; point Basemap's `VAULT_PATH` at your Atlas and
+the board is live.
+
+Your running Basemap instance is called a **Lab**. Its guided setup is the **Surveyor**, and its
+plugin store is the **Map Room**.
 
 ## What's in here
 
@@ -43,6 +48,19 @@ its Kanban reads and writes; point the kit's `VAULT_PATH` at your Atlas and the 
 - **`Tasks/`** — first-class `type: task` to-dos / obligations.
 - **`raw/`** — immutable source documents the wiki is built from.
 - **`data/`** — gitignored; an optional machine projection for a dashboard/UI.
+
+## First moves
+
+1. Create your repo from this template (above), clone it, and open it with a coding agent —
+   `CLAUDE.md` loads automatically and *is* the operating manual.
+2. Drop something into `raw/` — a saved article, a PDF converted to markdown, pasted notes.
+3. Ask the agent to ingest it. It writes a `Wiki/Sources/` page, creates or extends the entity and
+   concept pages the source touches, adds typed edges, updates `Wiki/index.md`, and appends to
+   `Wiki/log.md`.
+4. Repeat. The value is in the compounding: page five is cross-linked to pages one through four.
+
+Nothing here is required up front. A page with no typed fields is valid; add a typed key the moment
+a query would benefit. That gradual typing is the whole design — see `CLAUDE.md` §0.
 
 ## Lineage
 
