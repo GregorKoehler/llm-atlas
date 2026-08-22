@@ -29,10 +29,12 @@ You can still pull in template improvements later by copying an updated `CLAUDE.
 An Atlas is just files — any agent can drive it. For a full self-hosted runtime around it —
 Claude Code dev/knowledge agents in tmux, a drag&drop Kanban over `Tasks/` where every change
 commits through a serial queue, a dashboard of project cards, and a plugin store you install from
-— see the companion runtime **[Basemap](https://github.com/atlas-survey/basemap)**. The task schema
-here (`type: task`, `status: inbox|next|doing|waiting|done`, `due`, `priority`, `for_project`,
-`area`) is exactly what its Kanban reads and writes; point Basemap's `VAULT_PATH` at your Atlas and
-the board is live.
+— see the companion runtime **[Basemap](https://github.com/atlas-survey/basemap)**. That repo is
+private while it settles, so the link 404s unless you have been given access; ask if you want in.
+
+The task schema here (`type: task`, `status: inbox|next|doing|waiting|done`, `due`, `priority`,
+`for_project`, `area`) is exactly what its Kanban reads and writes; point Basemap's `VAULT_PATH` at
+your Atlas and the board is live.
 
 Your running Basemap instance is called a **Lab**. Its guided setup is the **Surveyor**, and its
 plugin store is the **Map Room**.
