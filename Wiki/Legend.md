@@ -17,7 +17,8 @@ keys (★) are used verbatim — no synonyms; snake_case; direction encoded in t
 perspective: `owes` = I owe). Everything beyond the core is freeform-but-registered.
 
 **Casing — why it differs by column:** edge/property **keys are snake_case** because they are
-Dataview field *identifiers* (a hyphen reads as subtraction); node `type` **values are kebab**
+query-field *identifiers* (in most query dialects a hyphen reads as subtraction); node `type`
+**values are kebab**
 (`project-idea`) because they are quoted string *literals*. A dashboard can render this registry
 live — scanning node/edge/property names actually used in frontmatter and diffing them against
 this file (unregistered = drift/duplicate candidate; unused = count 0).

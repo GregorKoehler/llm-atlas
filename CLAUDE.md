@@ -18,8 +18,8 @@
   queries. Knowledge synthesis lives here; structured working data (contacts, tasks, obligations)
   lives here too.
 - **Isn't**: a database, a RAG index, or a schema-first graph. No server, no required tooling
-  beyond a text editor and git. Querying is done by an LLM reading the files, by Dataview in
-  Obsidian, or by an optional projection — never by a mandatory engine.
+  beyond a text editor and git. Querying is done by an LLM reading the files, by the Lab's typed
+  routes, or by an optional projection — never by a mandatory engine.
 - **Lineage**: Karpathy's LLM wiki is the floor. Google's OKF is the same substrate as an open
   standard — Atlas stays OKF-compatible (open-world `type` + markdown links) and adds the
   typed/temporal layer OKF omits.
@@ -87,9 +87,9 @@ cadence_days: 30
       direction: i-owe
       due: 2026-06-20
   ```
-- Inline in prose, Dataview syntax works where a link belongs in a sentence:
+- Inline in prose, the `key:: value` form works where a link belongs in a sentence:
   `… owe [[Theo]] the draft (owes:: [[Theo]])`.
-- Frontmatter and inline links are *also* normal Obsidian links — they show in backlinks and the
+- Frontmatter and inline links are *also* normal `[[wikilinks]]` — they show in backlinks and in the
   graph view. Typed edges *enrich* cross-referencing; they never replace bare `[[wikilinks]]`.
 
 ## 4. Time, state, and history
@@ -115,9 +115,9 @@ cadence_days: 30
   resolved contradiction, status milestone on a long-lived item). Skip it for typo fixes and
   throwaway tasks.
 
-**Why not git for history?** Git is whole-vault, commit-keyed, invisible in Obsidian, and clumsy to
-query per page. The `## Log` lives where you read the page, renders in Obsidian, and projects to
-`data/`. Git is for recovery, not for the history a reader should see.
+**Why not git for history?** Git is whole-vault, commit-keyed, invisible while you are reading a
+page, and clumsy to query per page. The `## Log` lives where you read the page, renders with it, and
+projects to `data/`. Git is for recovery, not for the history a reader should see.
 
 ## 5. The Legend — type & edge registry (`Wiki/Legend.md`)
 
@@ -159,7 +159,7 @@ Draft the Q3 review and send it to Theo. Context and links go here.
 
 One task note serves both "what do I owe Theo?" (filter `owes`) and a Kanban (group by `status`).
 `status` is overwritten as the task moves; `created`/`done` carry the queryable time. A Kanban is a
-grouped Dataview view today, or a drag-drop board in a dashboard later — the task notes are the
+grouped query today, or a drag-drop board in the Lab later — the task notes are the
 source of truth either way.
 
 **Correspondence is first-class** (operator decision 2026-07-06, superseding the earlier
@@ -202,13 +202,20 @@ pre-filters/facets; rank within the filtered set with full-text/BM25 (and option
 the typed graph for joins ("people in Health I owe something").
 
 **Surfaces, simplest first:**
-- **Dataview in Obsidian** (zero infra): every relational query is a one-liner — see §10.
 - **An agent over the repo** (the default driver): reads `index.md` + frontmatter, answers in
   natural language with citations — handles both regimes.
-- **A local search tool** (Karpathy's setup uses `qmd` for BM25/vector over the files) for semantic
-  recall without a server.
+- **Your Lab** (a dashboard sitting in front of the vault — see
+  [Basemap](https://github.com/atlas-survey/basemap)): typed routes over these same files — a live
+  type registry, relational lenses, a typed-edge graph, a Kanban over `Tasks/` — run regime 1
+  deterministically, with no export step.
+- **A local search tool** (`qmd` for BM25/vector over the files) for semantic recall without a
+  server.
 - **`data/` projection + embeddings** (optional, later): deterministic relational views (Kanban,
   overdue contacts) plus a vector index for hybrid search.
+
+These are plain markdown files, so any editor will open them — but no conventions in this Guide
+depend on a particular markdown app, and none should. If you do edit outside your Lab,
+`git pull --rebase` first and re-read the frontmatter of anything the pull touched (§9).
 
 ## 8. Agent workflows
 
@@ -256,28 +263,32 @@ Legend.
   merge-safe; overwrites are the conflict risk — keep mutable fields single-writer where you can,
   and resolve any duplicated YAML key by hand.
 
-## 10. Query cookbook (Dataview — illustrative; adjust to your Dataview version)
+## 10. Query cookbook — the questions the typed layer exists to answer
 
-```dataview
+Written in a compact filter notation, not in a language anything here executes: these show the
+*shape* of each question. The agent, the Lab's lenses, or a projection answers them over the same
+fields.
+
+```text
 TABLE status, due FROM "Tasks"
 WHERE contains(owes, [[Theo]]) AND status != "done"
 ```
-```dataview
+```text
 TABLE due, for_project FROM "Tasks"
 WHERE status != "done" GROUP BY status
 ```
-```dataview
+```text
 TABLE last_contact, cadence_days FROM "Wiki/People"
 WHERE relationship = "personal" AND (date(today) - last_contact).days > cadence_days
 ```
-```dataview
+```text
 TABLE due, status FROM "Tasks"
 WHERE due >= date(today) AND due <= date(today) + dur("7 days")
 ```
-```dataview
+```text
 LIST WHERE contains(depends_on, [[Website-Redesign]])
 ```
-```dataview
+```text
 TABLE channel, last_message FROM "Wiki/Correspondence"
 WHERE contains(participants, [[Alexander-Peil]]) SORT last_message DESC
 ```
@@ -292,6 +303,6 @@ This template already ships steps 1–4 below. If you ever build one by hand:
 3. Seed `Wiki/Legend.md` with the fixed core (§5).
 4. (Sync) set `pull.rebase=true`, `rebase.autoStash=true`, and `*.md merge=union` in
    `.gitattributes`.
-5. (Obsidian) install Dataview for in-app queries; optionally a Kanban plugin and a local search
-   tool (`qmd`) for semantic recall.
+5. Point a Lab at it — a `vaults:` entry with an absolute path; optionally a local search tool
+   (`qmd`) for semantic recall.
 6. Start ingesting into `raw/` and let the agent build `Wiki/`.

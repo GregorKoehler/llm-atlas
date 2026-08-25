@@ -1,8 +1,8 @@
 # Machine-owned dashboard/UI projection — derived, never committed
 data/
 
-# Obsidian local state (keep shared config, ignore per-machine bits)
-.obsidian/workspace*.json
-.obsidian/plugins/*/data.json
+# Local state of whatever markdown app someone points at the vault — never part of the knowledge base
+.obsidian/
+.vscode/
 
 .DS_Store
